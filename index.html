@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Photo Gallery</title>
+  <style>
+    body {
+      margin: 2%;
+      border: 1px solid black;
+      background-color: #b3b3b3;
+    }
+
+    #image {
+      line-height: 650px;
+      width: 575px;
+      height: 650px;
+      border: 5px solid black;
+      background-image: url('');
+      background-repeat: no-repeat;
+      color: #FFFFFF;
+      text-align: center;
+      background-size: 100%;
+      margin-bottom: 25px;
+      font-size: 150%;
+    }
+
+    .preview {
+      width: 10%;
+      margin-left: 17%;
+      border: 10px solid black;
+    }
+
+    img {
+      width: 95%;
+    }
+  </style>
+
+  <script>
+    // Appelée quand la souris passe sur une petite image
+    function upDate(previewPic) {
+      // a. Vérifier que l'événement est bien déclenché
+      console.log("upDate déclenché");
+
+      // b. Vérifier les valeurs de l'image survolée
+      console.log("alt : " + previewPic.alt);
+      console.log("src : " + previewPic.src);
+
+      // c. Remplacer le texte de la div #image par le texte alt de l'image
+      document.getElementById("image").innerHTML = previewPic.alt;
+
+      // e. Mettre l'image survolée en image d'arrière-plan de la div #image
+      document.getElementById("image").style.backgroundImage = "url('" + previewPic.src + "')";
+    }
+
+    // Appelée quand la souris quitte la petite image
+    function unDo() {
+      console.log("unDo déclenché");
+
+      // a. Remettre l'image d'arrière-plan d'origine : url('')
+      document.getElementById("image").style.backgroundImage = "url('')";
+
+      // b. Remettre le texte d'origine
+      document.getElementById("image").innerHTML = "Hover over an image below to display here.";
+    }
+  </script>
+</head>
+
+<body>
+  <div id="image">
+    Hover over an image below to display here.
+  </div>
+
+  <img class="preview" alt="Black puppy"
+       src="https://picsum.photos/id/237/575/650"
+       onmouseover="upDate(this)" onmouseout="unDo()">
+
+  <img class="preview" alt="Pug in a blanket"
+       src="https://picsum.photos/id/1025/575/650"
+       onmouseover="upDate(this)" onmouseout="unDo()">
+
+  <img class="preview" alt="Dog wrapped in a blanket"
+       src="https://picsum.photos/id/1062/575/650"
+       onmouseover="upDate(this)" onmouseout="unDo()">
+
+  <img class="preview" alt="Lioness"
+       src="https://picsum.photos/id/1074/575/650"
+       onmouseover="upDate(this)" onmouseout="unDo()">
+</body>
+</html>
